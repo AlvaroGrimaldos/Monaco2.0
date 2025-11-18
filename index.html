@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monaco Travel Diary</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1602882479155-6fc4712ccda8?w=1600') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            padding: 0 20px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #2c3e50;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #e74c3c, #c0392b);
+        }
+
+        .history-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .history-text {
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        .history-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .history-image:hover {
+            transform: scale(1.05);
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .card-description {
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .category-section {
+            margin-bottom: 60px;
+        }
+
+        .category-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #e74c3c;
+            border-left: 5px solid #e74c3c;
+            padding-left: 15px;
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .activity-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .activity-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .activity-content {
+            padding: 30px;
+        }
+
+        .activity-title {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .emergency-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 20px;
+            margin-top: 40px;
+        }
+
+        .emergency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .emergency-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .emergency-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+
+        .emergency-card p {
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .history-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>MONACO</h1>
+        <p>Welcome to the glamorous principality on the French Riviera. A stunning microstate where luxury meets Mediterranean charm, Monaco offers an unforgettable blend of royal heritage, world-class entertainment, and breathtaking coastal beauty.</p>
+    </section>
+
+    <!-- History Section -->
+    <section class="section">
+        <h2 class="section-title">The Rich History of Monaco</h2>
+        <div class="history-content">
+            <div class="history-text">
+                <p>Monaco is a sovereign city-state located on the French Riviera. The principality has a fascinating history that dates back to ancient times. The Grimaldi family, who still rules Monaco today, took control of the fortress in 1297 when François Grimaldi disguised himself as a monk and seized the Rock of Monaco.</p>
+                <br>
+                <p>Throughout the centuries, Monaco has maintained its independence despite being surrounded by much larger nations. The Prince's Palace, perched high on the Rock, has been the residence of the Grimaldi dynasty for over 700 years. An impressive landmark, the palace overlooks the Mediterranean Sea and offers a glimpse into Monaco's royal heritage.</p>
+                <br>
+                <p>The modern Monaco we know today was shaped significantly in the 19th century when Prince Charles III opened the famous Casino de Monte-Carlo. This decision transformed Monaco into a playground for the wealthy and established its reputation as a symbol of luxury and elegance that continues to this day.</p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1589640820560-d0d99c4e1b68?w=800" alt="Monaco Palace" class="history-image">
+        </div>
+    </section>
+
+    <!-- Hotels & Food Section -->
+    <section class="section">
+        <h2 class="section-title">Hotels & Cuisine</h2>
+        
+        <div class="category-section">
+            <h3 class="category-title">Luxury Accommodations</h3>
+            <div class="cards-container">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600" alt="Hotel de Paris" class="card-image">
+                    <div class="card-content">
+                        <h4 class="card-title">Hôtel de Paris Monte-Carlo</h4>
+                        <p class="card-description">This legendary hotel offers a lot of elegance and sophistication. With some of the finest suites in Europe, many celebrities have stayed here. The hotel features a few Michelin-starred restaurants and provides much luxury for discerning travelers.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600" alt="Hotel Hermitage" class="card-image">
+                    <div class="card-content">
+                        <h4 class="card-title">Hôtel Hermitage Monte-Carlo</h4>
+                        <p class="card-description">A Belle Époque masterpiece with much charm and character. Some guests enjoy the stunning winter garden designed by Gustave Eiffel. The hotel provides many amenities including a spa, and a few excellent dining options overlooking the harbor.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600" alt="Fairmont Monte Carlo" class="card-image">
+                    <div class="card-content">
+                        <h4 class="card-title">Fairmont Monte Carlo</h4>
+                        <p class="card-description">Located on a unique position between the Mediterranean Sea and the Formula 1 circuit. Many rooms offer breathtaking views, and there are a lot of facilities including a rooftop pool. Some suites even have private terraces with much space to relax.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-section">
+            <h3 class="category-title">Traditional Cuisine</h3>
+            <div class="cards-container">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?w=600" alt="Barbagiuan" class="card-image">
+                    <div class="card-content">
+                        <h4 class="card-title">Barbagiuan</h4>
+                        <p class="card-description">Monaco's national dish! A few of these delicious fried pastries are filled with Swiss chard, ricotta, and Parmesan. Many locals enjoy them during the National Day celebrations. There's much tradition behind this recipe passed down through generations.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600" alt="Fougasse" class="card-image">
+                    <div class="card-content">
+                        <h4 class="card-title">Fougasse</h4>
+                        <p class="card-description">A traditional flatbread with much flavor! Some bakeries add olives, herbs, or anchovies. Many families in Monaco have been baking this bread for centuries. You'll find a lot of variations throughout the principality, each with a few unique touches.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600" alt="Socca" class="card-image">
+                    <div class="card-content">
+                        <h4 class="card-title">Socca</h4>
+                        <p class="card-description">A chickpea flour pancake with much Mediterranean character. Some street vendors serve it hot from wood-fired ovens. Many visitors try a few slices at the local markets. There's a lot of history in this simple yet delicious dish enjoyed by much of the population.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section class="section">
+        <h2 class="section-title">Things to Do in Monaco</h2>
+        <div class="activities-grid">
+            <div class="activity-card">
+                <img src="https://images.unsplash.com/photo-1583421286483-4d357e4d5f40?w=700" alt="Casino Monte Carlo" class="activity-image">
+                <div class="activity-content">
+                    <h4 class="activity-title">Casino de Monte-Carlo</h4>
+                    <p class="card-description">You will probably be amazed by the Belle Époque architecture of this legendary casino. Visitors may try their luck at the gaming tables or might simply admire the stunning interiors. You may not enter in casual attire, so proper dress won't be negotiable. The experience will probably be unforgettable even if you may not gamble.</p>
+                </div>
+            </div>
+            <div class="activity-card">
+                <img src="https://images.unsplash.com/photo-1583422409516-2895a77efded?w=700" alt="Monaco Grand Prix" class="activity-image">
+                <div class="activity-content">
+                    <h4 class="activity-title">Monaco Grand Prix Circuit</h4>
+                    <p class="card-description">Walking the famous Formula 1 circuit might be one of your most exciting experiences. You will probably recognize iconic corners like the Casino Square and the tunnel. During race week in May, you may witness the world's most prestigious motorsport event. The atmosphere will probably be electric!</p>
+                </div>
+            </div>
+            <div class="activity-card">
+                <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=700" alt="Oceanographic Museum" class="activity-image">
+                <div class="activity-content">
+                    <h4 class="activity-title">Oceanographic Museum</h4>
+                    <p class="card-description">You might spend hours exploring this magnificent museum perched on a cliff. The aquarium may fascinate you with its diverse marine life. You will probably learn about ocean conservation efforts. Children may not want to leave the interactive exhibits, and adults might enjoy the stunning rooftop terrace views.</p>
+                </div>
+            </div>
+            <div class="activity-card">
+                <img src="https://images.unsplash.com/photo-1540202404-a2f29016b523?w=700" alt="Japanese Garden" class="activity-image">
+                <div class="activity-content">
+                    <h4 class="activity-title">Japanese Garden</h4>
+                    <p class="card-description">You might find peace in this serene oasis designed by landscape architect Yasuo Beppu. Visitors may not believe they're still in Monaco when surrounded by authentic Japanese landscaping. You will probably enjoy the koi pond and traditional tea house. It may be the perfect spot for contemplation.</p>
+                </div>
+            </div>
+            <div class="activity-card">
+                <img src="https://images.unsplash.com/photo-1567393609355-4582346e4df8?w=700" alt="Port Hercules" class="activity-image">
+                <div class="activity-content">
+                    <h4 class="activity-title">Port Hercules</h4>
+                    <p class="card-description">A stroll around the harbor will probably showcase some of the world's most luxurious yachts. You might grab a coffee at a waterfront café and watch the boats. During summer, you may catch open-air concerts. The sunset views probably won't disappoint, creating perfect photo opportunities.</p>
+                </div>
+            </div>
+            <div class="activity-card">
+                <img src="https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=700" alt="Palace Guard Change" class="activity-image">
+                <div class="activity-content">
+                    <h4 class="activity-title">Palace Guard Change</h4>
+                    <p class="card-description">You might witness the changing of the guard ceremony at the Prince's Palace at 11:55 AM daily. This tradition probably dates back centuries. You may not be allowed inside without a guided tour, but the ceremony itself will probably captivate you with its precision and pageantry.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Section -->
+    <section class="section">
+        <h2 class="section-title">Emergency & First Aid Information</h2>
+        <div class="emergency-content">
+            <p style="font-size: 1.2rem; margin-bottom: 30px;">Safety is paramount when traveling. Here's essential information about medical emergencies and first aid in Monaco.</p>
+            
+            <div class="emergency-grid">
+                <div class="emergency-card">
+                    <h3>Emergency Numbers</h3>
+                    <p><strong>Police:</strong> 17 or 112<br>
+                    <strong>Ambulance:</strong> 18 or 112<br>
+                    <strong>Fire Department:</strong> 18<br><br>
+                    Last year, a tourist was experiencing chest pains while visiting the casino and emergency services were responding within 5 minutes. Monaco used to have slower response times, but they have significantly improved their emergency infrastructure.</p>
+                </div>
+                
+                <div class="emergency-card">
+                    <h3>Princess Grace Hospital</h3>
+                    <p><strong>Address:</strong> 1 Avenue Pasteur<br>
+                    <strong>Phone:</strong> +377 97 98 99 00<br><br>
+                    This modern facility is where most tourists used to go for medical treatment. Recently, a visitor was suffering from a severe allergic reaction at a restaurant and the hospital staff were providing excellent care immediately upon arrival.</p>
+                </div>
+                
+                <div class="emergency-card">
+                    <h3>Common Accidents & Injuries</h3>
+                    <p>Visitors often experience minor injuries while walking on Monaco's steep hills. Heat exhaustion used to be common during summer months. A few years ago, several tourists were slipping on wet marble surfaces during rainstorms. Always wear appropriate footwear as the terrain can be challenging.</p>
+                </div>
+                
+                <div class="emergency-card">
+                    <h3>Pharmacies</h3>
+                    <p><strong>Pharmacie Internationale:</strong> +377 93 50 56 57<br><br>
+                    Several 24-hour pharmacies used to operate, but currently only a few stay open late. Last summer, a visitor was dealing with a bad sunburn and the pharmacist was recommending excellent local treatments. They were also speaking English fluently.</p>
+                </div>
+                
+                <div class="emergency-card">
+                    <h3>First Aid Tips</h3>
+                    <p><strong>Sprains:</strong> Apply ice immediately and elevate the injured area.<br>
+                    <strong>Cuts:</strong> Clean with water and apply pressure to stop bleeding.<br>
+                    <strong>Burns:</strong> Run cool water over the burn for 10-15 minutes.<br><br>
+                    Last month, a tourist was treating a minor burn from touching hot sand at Larvotto Beach using these methods while waiting for medical help.</p>
+                </div>
+                
+                <div class="emergency-card">
+                    <h3>Travel Insurance</h3>
+                    <p>Medical care in Monaco can be expensive. Many visitors used to assume their insurance was covering everything, but were discovering otherwise. Last week, a couple was facing a large bill because they weren't having proper travel insurance. Always verify your coverage before traveling.</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; padding: 30px; background: rgba(255,255,255,0.15); border-radius: 15px;">
+                <h3 style="color: #ffd700; margin-bottom: 15px; font-size: 1.5rem;">Important Note</h3>
+                <p>Monaco used to require visas for many nationalities, but regulations have changed. European Union citizens don't need visas, but others should check current requirements. Emergency services in Monaco are excellent, and English-speaking staff are usually available. If you were feeling unwell or were having any concerns, don't hesitate to seek help immediately.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background: #2c3e50; color: white; text-align: center; padding: 30px;">
+        <p style="font-size: 1.1rem;">Monaco Travel Diary © 2025 | Your Gateway to the Mediterranean's Gem</p>
+    </footer>
+</body>
+</html>
